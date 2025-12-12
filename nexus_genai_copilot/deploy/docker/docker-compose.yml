@@ -1,0 +1,65 @@
+version: "3.8"
+
+services:
+  # 1. The Vector Database (Memory)
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes:
+      - redis_copilot_data:/data
+  # 2. The LLM Server (Brain) - Requires NVIDIA GPU
+  # We use vLLM which exposes an OpenAI-compatible API
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    ports: ["8000:8000"]
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+    command: >
+      --model meta-llama/Meta-Llama-3-8B-Instruct
+      --quantization awq
+      --dtype half
+      --max-model-len 4096
+      --gpu-memory-utilization 0.95
+      --enable-prefix-caching
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # 3. The API Application (Orchestrator)
+  copilot-api:
+    build:
+      context: ../../..
+      dockerfile: nexus_genai_copilot/deploy/docker/Dockerfile
+    ports: ["5000:5000"]
+    depends_on:
+      - qdrant
+      # - vllm-server # Uncomment in prod with GPU
+      - redis
+    environment:
+      - QDRANT_HOST=qdrant
+      - VLLM_HOST=vllm-server
+    command:
+      [
+        "uvicorn",
+        "nexus_genai_copilot.src.api.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "5000",
+      ]
+
+volumes:
+  qdrant_data:
+  redis_copilot_data:

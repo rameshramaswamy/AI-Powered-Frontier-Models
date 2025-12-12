@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+qdrant-client
+sentence-transformers
+openai
+pypdf
+pydantic-settings
+python-json-logger
+redis
+flashrank
+async_generator

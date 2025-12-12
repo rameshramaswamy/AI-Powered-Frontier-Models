@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+uvloop
+redis[hiredis]
+pydantic-settings
+orjson
+python-json-logger
+requests
+clickhouse-connect
+pandas
+tenacity
+prometheus-fastapi-instrumentator
+msgpack
+cachetools
+orjson
+gunicorn
+httpx

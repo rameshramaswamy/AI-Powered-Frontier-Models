@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+xgboost
+mlflow
+onnx
+onnxruntime
+clickhouse-connect
+pydantic-settings
+fpdf
+python-json-logger
+pandera
+tenacity
+optuna
+holidays

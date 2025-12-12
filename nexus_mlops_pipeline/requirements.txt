@@ -1,0 +1,14 @@
+apache-airflow==2.7.3
+apache-airflow-providers-docker
+apache-airflow-providers-slack
+feast[redis,clickhouse]
+evidently
+pandas
+scikit-learn
+xgboost
+mlflow
+psycopg2-binary
+kubernetes
+slack_sdk
+apache-airflow-providers-cncf-kubernetes
+pandera

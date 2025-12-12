@@ -1,0 +1,11 @@
+torch
+torchvision
+torchaudio
+torchserve
+torch-model-archiver
+pandas
+numpy
+scikit-learn
+clickhouse-connect
+pydantic
+httpx

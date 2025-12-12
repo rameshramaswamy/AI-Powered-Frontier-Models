@@ -1,0 +1,17 @@
+project: nexus_pos
+registry: data/registry.db
+provider: local
+
+# 1. Online Store: Redis 
+online_store:
+  type: redis
+  connection_string: "redis:6379"
+
+# 2. Offline Store: ClickHouse 
+offline_store:
+  type: feast.infra.offline_stores.contrib.clickhouse.ClickHouseOfflineStore
+  host: clickhouse
+  port: 8123
+  database: default
+  user: default
+  password: ""

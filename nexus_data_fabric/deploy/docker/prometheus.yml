@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'nexus_pos_ai'
+    static_configs:
+      - targets: ['ingestion-worker:8000'] # Scrape our Python Worker

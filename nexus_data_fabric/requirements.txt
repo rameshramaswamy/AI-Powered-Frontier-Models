@@ -1,0 +1,9 @@
+confluent-kafka
+pydantic[dotenv]
+sqlalchemy
+psycopg2-binary
+clickhouse-connect
+prometheus-client
+python-json-logger
+alembic
+tenacity

@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  # --- Phase 3 Components ---
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  realtime-api:
+    build:
+      context: ../../..
+      dockerfile: nexus_realtime_bridge/deploy/docker/Dockerfile
+    ports: ["8000:8000"]
+    depends_on:
+      - redis
+      - recsys-server
+    environment:
+      - REDIS_HOST=redis
+      - MODEL_SERVER_URL=http://recsys-server:8080/predictions/recsys
+      - MODEL_TIMEOUT_SEC=0.5 # 500ms for Docker networking overhead
+      - ENV=production
+
+  # --- Phase 4 Components ---
+  recsys-server:
+    build:
+      context: ../../..
+      dockerfile: nexus_recsys_engine/deploy/docker/Dockerfile
+    ports: ["8081:8080"] # Expose TorchServe on host 8081
+    # TorchServe needs enough shared memory
+    shm_size: 1g
+    environment:
+      - TS_install_py_dep_per_model=true
+
+networks:
+  default:
+    driver: bridge
